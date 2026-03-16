@@ -1,0 +1,50 @@
+<div class="page">
+  <div class="header">
+    <div>
+      <h2>Leaderboard</h2>
+      <p class="subtle">Top athletes by overall score.</p>
+    </div>
+
+    <div class="controls">
+      <label class="control">
+        <span>Sport</span>
+        <select class="select" [(ngModel)]="sport" (change)="load()" [disabled]="loading">
+          <option value="football">Football</option>
+        </select>
+      </label>
+
+      <button class="button secondary" (click)="load()" [disabled]="loading">
+        {{ loading ? 'Loading…' : 'Refresh' }}
+      </button>
+    </div>
+  </div>
+
+  <div class="state" *ngIf="loading">Loading leaderboard…</div>
+  <div class="state error" *ngIf="!loading && errorMessage">{{ errorMessage }}</div>
+
+  <div class="tableWrap" *ngIf="!loading && !errorMessage">
+    <table class="table" *ngIf="rows.length > 0; else empty">
+      <thead>
+        <tr>
+          <th class="rank">Rank</th>
+          <th>Athlete Name</th>
+          <th class="score">Score</th>
+          <th class="sport">Sport</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let r of rows; let i = index; trackBy: trackByUserId">
+          <td class="rank">{{ i + 1 }}</td>
+          <td class="name">{{ r.athlete_name }}</td>
+          <td class="score">{{ r.score | number: '1.0-1' }}</td>
+          <td class="sport">{{ r.sport }}</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <ng-template #empty>
+      <div class="state">No leaderboard entries yet.</div>
+    </ng-template>
+  </div>
+</div>
+

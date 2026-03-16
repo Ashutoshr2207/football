@@ -1,0 +1,27 @@
+<div class="card">
+  <h2>Upload football drill video</h2>
+
+  <label class="label">
+    Drill type
+    <input
+      class="input"
+      type="text"
+      [(ngModel)]="drillType"
+      placeholder="e.g. Cone dribbling, Shuttle run"
+      [disabled]="isUploading"
+    />
+  </label>
+
+  <label class="label">
+    Video file
+    <input class="input" type="file" accept="video/*" (change)="onFileChange($event)" [disabled]="isUploading" />
+  </label>
+
+  <button class="button" (click)="upload()" [disabled]="isUploading">
+    {{ isUploading ? 'Uploading…' : 'Upload' }}
+  </button>
+
+  <p class="success" *ngIf="successMessage">{{ successMessage }}</p>
+  <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+</div>
+

@@ -1,0 +1,51 @@
+<div class="page">
+  <div class="header">
+    <div>
+      <h2>Performance results</h2>
+      <p class="subtle">Latest AI analysis for your uploaded football drills.</p>
+    </div>
+    <button class="button secondary" (click)="reload()" [disabled]="loading">Refresh</button>
+  </div>
+
+  <div class="state" *ngIf="loading">Loading results…</div>
+
+  <div class="state error" *ngIf="!loading && errorMessage">
+    <div>{{ errorMessage }}</div>
+  </div>
+
+  <div class="state" *ngIf="!loading && !errorMessage && results.length === 0">
+    No results yet. Upload and analyze a drill video to see results here.
+  </div>
+
+  <div class="grid" *ngIf="!loading && !errorMessage && results.length > 0">
+    <div class="card" *ngFor="let r of results">
+      <div class="cardHeader">
+        <div class="title">Upload</div>
+        <div class="meta">{{ r.created_at | date: 'medium' }}</div>
+      </div>
+
+      <video class="video" *ngIf="r.video_url" controls [src]="r.video_url"></video>
+      <div class="videoPlaceholder" *ngIf="!r.video_url">Video not available</div>
+
+      <div class="metrics">
+        <div class="metric">
+          <div class="label">Speed</div>
+          <div class="value">{{ r.speed | number: '1.0-1' }}</div>
+        </div>
+        <div class="metric">
+          <div class="label">Balance</div>
+          <div class="value">{{ r.balance | number: '1.0-1' }}</div>
+        </div>
+        <div class="metric">
+          <div class="label">Stride length</div>
+          <div class="value">{{ r.stride_length | number: '1.0-1' }}</div>
+        </div>
+        <div class="metric overall">
+          <div class="label">Overall score</div>
+          <div class="value">{{ r.overall_score | number: '1.0-1' }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
